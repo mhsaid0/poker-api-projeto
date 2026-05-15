@@ -5,11 +5,11 @@ import java.util.Objects;
 import com.poker.api.model.enums.Naipe;
 import com.poker.api.model.enums.ValorCarta;
 
-public class Cards implements Comparable<Cards> {
+public class Card implements Comparable<Card> {
     private final ValorCarta valor;
     private final Naipe naipe;
 
-    public Cards(ValorCarta valor, Naipe naipe) {
+    public Card(ValorCarta valor, Naipe naipe) {
         if (naipe == null || valor == null){
                 throw new IllegalArgumentException("Valor e Naipe não podem ser nulos");
         } 
@@ -28,23 +28,22 @@ public class Cards implements Comparable<Cards> {
     }
     
     @Override
-    public int compareTo(Cards other) {
+    public int compareTo(Card other) {
         return Integer.compare(this.valor.getValor(), other.getValor().getValor());
     }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof Cards cards)) return false;
-        return valor == cards.valor && naipe == cards.naipe;
+        if (!(o instanceof Card card)) return false; 
+        return valor == card.valor && naipe == card.naipe;
     }
 
     @Override
-    public int hashCode() {
+    public int hashCode() { 
         return Objects.hash(valor, naipe);
     }
 
-    //Representação da forma bonita
     @Override
     public String toString() {
         return valor.getSimbolo() + " de " + naipe.getSimbolo();

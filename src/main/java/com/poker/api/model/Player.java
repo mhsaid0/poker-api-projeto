@@ -1,37 +1,31 @@
 package com.poker.api.model;
 
+
 import jakarta.persistence.*;
 
-@Entity
-@Table(name = "players")
+@Entity 
+@Table(name = "players") 
 public class Player {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    
+    @Id 
+    @GeneratedValue(strategy = GenerationType.IDENTITY) 
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false) 
     private String name;
 
-    @Column(nullable = false)
     private Integer chips;
 
-    @Column(nullable = false)
-    private Boolean active;
-
-    public Player() {
+    public Player() { 
     }
 
-    public Player(String name, int chips) {
+    public Player(String name, Integer chips) {
         this.name = name;
         this.chips = chips;
     }
 
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getName() {
@@ -42,22 +36,11 @@ public class Player {
         this.name = name;
     }
 
-    public int getChips() {
+    public Integer getChips() {
         return chips;
     }
 
     public void setChips(int chips) {
         this.chips = chips;
     }
-
-    public Boolean getActive() {
-        return active;
-    }
-
-    public void setActive(Boolean active) {
-        this.active = active;
-    }
-
-    
-    
 }

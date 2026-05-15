@@ -2,10 +2,15 @@ package com.poker.api.model.enums;
 
 public enum Naipe {
 
-    COPAS("♥"),
+    /*COPAS("♥"),
     OUROS("♦"),
     PAUS("♣"),
-    ESPADAS("♠");
+    ESPADAS("♠");*/
+
+    COPAS("COPAS"),
+    OUROS("OURO"),
+    PAUS("PAUS"),
+    ESPADAS("ESPADA");
 
     private final String simbolo;
 

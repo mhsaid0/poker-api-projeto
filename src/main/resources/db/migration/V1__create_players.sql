@@ -1,0 +1,6 @@
+CREATE TABLE players (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR (50) NOT NULL,
+    chips INT NOT NULL,
+    active BOOLEAN DEFAULT TRUE
+);

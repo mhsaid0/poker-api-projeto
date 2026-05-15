@@ -17,6 +17,9 @@ public class PlayerService {
     }
 
     public Player createPlayer(Player player) {
+        if (player.getChips() == null){
+            player.setChips(1000);
+        }
         return repo.save(player);
     }
 
@@ -33,8 +36,6 @@ public class PlayerService {
         if (existingPlayer.isPresent()) {
             Player player = existingPlayer.get();
             player.setName(updatedPlayer.getName());
-            player.setChips(updatedPlayer.getChips());
-            player.setActive(updatedPlayer.getActive());
 
             return repo.save(player);
         } else {
@@ -45,4 +46,5 @@ public class PlayerService {
     public void deletePlayer(Long id) {
         repo.deleteById(id);
     }
+
 }
