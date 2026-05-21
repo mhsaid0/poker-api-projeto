@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.poker.api.model.enums.GamePhase;
+import com.poker.api.model.enums.GameStatus;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -32,6 +33,7 @@ public class Game {
     private List<Card> communityCards; 
 
     private GamePhase phase;
+    private GameStatus status;
     private int currentPlayerIndex;
     private int lastPlayerToRaiseIndex;
     private boolean bettingRoundStarted;
@@ -54,6 +56,7 @@ public class Game {
         this.communityCards = new ArrayList<>();
         this.phase = GamePhase.PRE_FLOP;
         this.currentPlayerIndex = 0;
+        this.status = GameStatus.WAITING;
         pots.add(new Pot());
         this.currentBet = 0;
 
@@ -138,7 +141,11 @@ public class Game {
                 break;
         }
 
-        currentPlayerIndex = (dealerIndex + 1) % players.size();
+        if (isHeadsUp()) {
+            currentPlayerIndex = bigBlindIndex;
+        } else {
+            currentPlayerIndex = (dealerIndex + 1) % players.size();
+        }
     }
 
     public List<PlayerGame> getPlayers(){
@@ -238,8 +245,13 @@ public class Game {
 
         int size = players.size();
 
-        smallBlindIndex = (dealerIndex + 1) % size;
-        bigBlindIndex = (dealerIndex + 2) % size;
+        if (isHeadsUp()) {
+            smallBlindIndex = dealerIndex;
+            bigBlindIndex = (dealerIndex + 1) % size;
+        } else {
+            smallBlindIndex = (dealerIndex +1 ) % size;
+            bigBlindIndex = (dealerIndex + 2) % size;
+        }
 
         PlayerGame smallBlind = players.get(smallBlindIndex);
         PlayerGame bigBlind = players.get(bigBlindIndex);
@@ -256,7 +268,11 @@ public class Game {
 
         currentBet = bbAmount;
 
-        currentPlayerIndex = (bigBlindIndex + 1) % size;
+        if (isHeadsUp()) {
+            currentPlayerIndex = dealerIndex;
+        } else {
+            currentPlayerIndex = (bigBlindIndex + 1) % size;
+        }
     }
 
     public void moveDealer(){
@@ -285,5 +301,18 @@ public class Game {
 
     public void setPots(List<Pot> pots){
         this.pots = pots;
+    }
+
+    public boolean isHeadsUp() {
+        long activePlayers = players.stream().filter( p -> !p.isEliminated()).count();
+        return activePlayers == 2;
+    }
+
+    public GameStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(GameStatus status) {
+        this.status = status;
     }
 }
